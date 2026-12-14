@@ -1,0 +1,5 @@
+alt_text_fixer.dashboard:
+  title: 'Alt Text Fixer'
+  description: 'Find and fix missing or weak image alt text.'
+  parent: system.admin_config_search
+  route_name: alt_text_fixer.dashboard

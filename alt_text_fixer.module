@@ -1,0 +1,185 @@
+<?php
+
+/**
+ * @file
+ * Hooks and batch callbacks for the Alt Text Fixer module.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Routing\RouteMatchInterface;
+
+/**
+ * Implements hook_help().
+ */
+function alt_text_fixer_help(string $route_name, RouteMatchInterface $route_match): ?string {
+  if ($route_name === 'help.page.alt_text_fixer') {
+    return '<p>' . t('Alt Text Fixer scans images in formatted text fields and image fields of content and custom blocks. It writes alt text only where it is missing, empty or a file name, in English, French or Arabic, built from your own captions, titles and headings. Every change is a new revision and can be undone exactly.') . '</p>';
+  }
+  return NULL;
+}
+
+/**
+ * Implements hook_theme().
+ */
+function alt_text_fixer_theme(): array {
+  return [
+    'alt_text_fixer_summary' => [
+      'variables' => [
+        'score' => NULL,
+        'scanned' => 0,
+        'with_issue' => 0,
+        'fixable' => 0,
+        'camera' => 0,
+        'undo' => 0,
+        'last_scan' => NULL,
+      ],
+    ],
+  ];
+}
+
+/**
+ * Implements hook_entity_delete().
+ */
+function alt_text_fixer_entity_delete(EntityInterface $entity): void {
+  if (in_array($entity->getEntityTypeId(), ['node', 'block_content'], TRUE)) {
+    \Drupal::service('alt_text_fixer.fixer')->forgetEntity($entity->getEntityTypeId(), (int) $entity->id());
+  }
+}
+
+/**
+ * Batch operation: scans all content, one entity type after the other.
+ *
+ * @param array $context
+ *   Batch context.
+ */
+function alt_text_fixer_batch_scan(array &$context): void {
+  /** @var \Drupal\alt_text_fixer\AltTextFixer $fixer */
+  $fixer = \Drupal::service('alt_text_fixer.fixer');
+  $size = (int) (\Drupal::config('alt_text_fixer.settings')->get('batch_size') ?: 20);
+  $sandbox = &$context['sandbox'];
+
+  if (!isset($sandbox['types'])) {
+    $fixer->startScan();
+    $sandbox['types'] = $fixer->entityTypes();
+    $sandbox['type'] = 0;
+    $sandbox['after'] = 0;
+    $sandbox['done'] = 0;
+    $sandbox['total'] = 0;
+    foreach ($sandbox['types'] as $type) {
+      $sandbox['total'] += $fixer->countEntities($type);
+    }
+    $context['results']['images'] = 0;
+  }
+
+  if (!isset($sandbox['types'][$sandbox['type']])) {
+    $fixer->finishScan();
+    $context['finished'] = 1;
+    return;
+  }
+
+  $type = $sandbox['types'][$sandbox['type']];
+  $res = $fixer->scanBatch($type, (int) $sandbox['after'], $size);
+  $sandbox['after'] = $res['after'];
+  $sandbox['done'] += $res['entities'];
+  $context['results']['images'] += $res['images'];
+
+  if ($res['done']) {
+    $sandbox['type']++;
+    $sandbox['after'] = 0;
+  }
+
+  $context['message'] = t('Scanned @done of @total items.', [
+    '@done' => $sandbox['done'],
+    '@total' => $sandbox['total'],
+  ]);
+  if (!isset($sandbox['types'][$sandbox['type']])) {
+    $fixer->finishScan();
+    $context['finished'] = 1;
+    return;
+  }
+  $context['finished'] = $sandbox['total'] > 0 ? min(0.99, $sandbox['done'] / $sandbox['total']) : 0.99;
+}
+
+/**
+ * Batch operation: applies the suggestions shown in the preview.
+ *
+ * @param array $context
+ *   Batch context.
+ */
+function alt_text_fixer_batch_fix(array &$context): void {
+  /** @var \Drupal\alt_text_fixer\AltTextFixer $fixer */
+  $fixer = \Drupal::service('alt_text_fixer.fixer');
+  $size = (int) (\Drupal::config('alt_text_fixer.settings')->get('batch_size') ?: 20);
+
+  if (!isset($context['sandbox']['total'])) {
+    $context['sandbox']['total'] = max(1, $fixer->countPending());
+    $context['results'] += ['fixed' => 0, 'skipped' => 0];
+  }
+
+  $res = $fixer->fixBatch($size);
+  $context['results']['fixed'] += $res['fixed'];
+  $context['results']['skipped'] += $res['skipped'];
+  $context['message'] = t('@remaining images left.', ['@remaining' => $res['remaining']]);
+  // Stop when nothing is left or a step made no progress at all.
+  $context['finished'] = ($res['remaining'] === 0 || ($res['fixed'] + $res['skipped']) === 0)
+    ? 1
+    : 1 - $res['remaining'] / $context['sandbox']['total'];
+}
+
+/**
+ * Batch operation: restores the original alt text.
+ *
+ * @param array $context
+ *   Batch context.
+ */
+function alt_text_fixer_batch_undo(array &$context): void {
+  /** @var \Drupal\alt_text_fixer\AltTextFixer $fixer */
+  $fixer = \Drupal::service('alt_text_fixer.fixer');
+  $size = (int) (\Drupal::config('alt_text_fixer.settings')->get('batch_size') ?: 20);
+
+  if (!isset($context['sandbox']['total'])) {
+    $context['sandbox']['total'] = max(1, $fixer->countUndoPending());
+    $context['results'] += ['restored' => 0, 'skipped' => 0];
+  }
+
+  $res = $fixer->undoBatch($size);
+  $context['results']['restored'] += $res['restored'];
+  $context['results']['skipped'] += $res['skipped'];
+  $context['message'] = t('@remaining images left.', ['@remaining' => $res['remaining']]);
+  $context['finished'] = ($res['remaining'] === 0 || ($res['restored'] + $res['skipped']) === 0)
+    ? 1
+    : 1 - $res['remaining'] / $context['sandbox']['total'];
+}
+
+/**
+ * Batch finished callback for all three operations.
+ *
+ * @param bool $success
+ *   TRUE when the batch ran to the end.
+ * @param array $results
+ *   Counters collected by the operations.
+ */
+function alt_text_fixer_batch_finished(bool $success, array $results): void {
+  $messenger = \Drupal::messenger();
+  if (!$success) {
+    $messenger->addError(t('The batch stopped before the end. Run it again to continue; finished items are kept.'));
+    return;
+  }
+  if (isset($results['images'])) {
+    $messenger->addStatus(t('Scan finished: @count images checked.', ['@count' => $results['images']]));
+  }
+  if (isset($results['fixed'])) {
+    $messenger->addStatus(t('Fix all finished: @fixed images changed, @skipped skipped.', [
+      '@fixed' => $results['fixed'],
+      '@skipped' => $results['skipped'],
+    ]));
+  }
+  if (isset($results['restored'])) {
+    $messenger->addStatus(t('Undo finished: @restored images restored, @skipped skipped.', [
+      '@restored' => $results['restored'],
+      '@skipped' => $results['skipped'],
+    ]));
+  }
+}

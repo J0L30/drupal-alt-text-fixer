@@ -1,0 +1,22 @@
+services:
+  logger.channel.alt_text_fixer:
+    parent: logger.channel_base
+    arguments: ['alt_text_fixer']
+  alt_text_fixer.fixer:
+    class: Drupal\alt_text_fixer\AltTextFixer
+    arguments:
+      - '@database'
+      - '@entity_type.manager'
+      - '@entity_field.manager'
+      - '@config.factory'
+      - '@language_manager'
+      - '@current_user'
+      - '@datetime.time'
+      - '@logger.channel.alt_text_fixer'
+  Drupal\alt_text_fixer\AltTextFixer: '@alt_text_fixer.fixer'
+  alt_text_fixer.seo:
+    class: Drupal\alt_text_fixer\SeoBuilder
+    arguments:
+      - '@entity_type.manager'
+      - '@config.factory'
+      - '@file_url_generator'

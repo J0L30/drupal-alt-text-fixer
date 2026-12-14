@@ -1,0 +1,11 @@
+name: 'Alt Text Fixer'
+type: module
+description: 'Finds images with missing or weak alt text, fills the easy ones in English, French or Arabic from your own content, and undoes every change byte for byte.'
+package: SEO
+core_version_requirement: ^10.3 || ^11
+php: 8.1
+configure: alt_text_fixer.dashboard
+dependencies:
+  - drupal:text
+'interface translation project': alt_text_fixer
+'interface translation server pattern': modules/contrib/alt_text_fixer/translations/%language.po

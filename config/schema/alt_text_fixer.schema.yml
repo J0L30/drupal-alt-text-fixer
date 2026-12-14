@@ -1,0 +1,13 @@
+alt_text_fixer.settings:
+  type: config_object
+  label: 'Alt Text Fixer settings'
+  mapping:
+    language:
+      type: string
+      label: 'Suggestion language: auto, mixed, en, fr or ar'
+    seo_extras:
+      type: boolean
+      label: 'Serve /llms.txt and the image sitemap'
+    batch_size:
+      type: integer
+      label: 'Items per batch step'

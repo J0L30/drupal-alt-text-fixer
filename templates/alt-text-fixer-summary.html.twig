@@ -1,0 +1,32 @@
+{#
+/**
+ * @file
+ * Summary of the last Alt Text Fixer scan.
+ *
+ * Available variables:
+ * - score: Share of images with good alt text, 0-100, or NULL before a scan.
+ * - scanned: Number of images checked.
+ * - with_issue: Images with at least one open issue.
+ * - fixable: Images Fix all would change.
+ * - camera: Images whose file has a camera or app name.
+ * - undo: Images that Undo can restore.
+ * - last_scan: Formatted date of the last scan, or NULL.
+ */
+#}
+<div class="alt-text-fixer-summary">
+  {% if score is null %}
+    <p>{{ 'No scan yet. Press Scan to check your images.'|t }}</p>
+  {% else %}
+    <p class="alt-text-fixer-summary__score"><strong>{{ 'Score: @score / 100'|t({'@score': score}) }}</strong></p>
+    <ul>
+      <li>{{ 'Images checked: @count'|t({'@count': scanned}) }}</li>
+      <li>{{ 'With an issue: @count'|t({'@count': with_issue}) }}</li>
+      <li>{{ 'Fix all would change: @count'|t({'@count': fixable}) }}</li>
+      <li>{{ 'Camera or app file names (only flagged, never renamed): @count'|t({'@count': camera}) }}</li>
+      <li>{{ 'Changes Undo can restore: @count'|t({'@count': undo}) }}</li>
+      {% if last_scan %}
+        <li>{{ 'Last scan: @date'|t({'@date': last_scan}) }}</li>
+      {% endif %}
+    </ul>
+  {% endif %}
+</div>

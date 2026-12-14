@@ -1,0 +1,22 @@
+{
+    "name": "drupal/alt_text_fixer",
+    "description": "Finds images with missing or weak alt text, fills the easy ones in English, French or Arabic from your own content, and undoes every change byte for byte.",
+    "type": "drupal-module",
+    "license": "GPL-2.0-or-later",
+    "keywords": ["Drupal", "accessibility", "alt text", "SEO", "images"],
+    "homepage": "https://www.drupal.org/project/alt_text_fixer",
+    "authors": [
+        {
+            "name": "Youssef Ferri",
+            "role": "Maintainer"
+        }
+    ],
+    "support": {
+        "issues": "https://www.drupal.org/project/issues/alt_text_fixer",
+        "source": "https://git.drupalcode.org/project/alt_text_fixer"
+    },
+    "require": {
+        "php": ">=8.1",
+        "drupal/core": "^10.3 || ^11"
+    }
+}

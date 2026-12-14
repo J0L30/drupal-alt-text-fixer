@@ -1,0 +1,135 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for the Alt Text Fixer module.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_schema().
+ */
+function alt_text_fixer_schema(): array {
+  $image_key = [
+    'entity_type' => [
+      'type' => 'varchar_ascii',
+      'length' => 32,
+      'not null' => TRUE,
+      'default' => '',
+      'description' => 'Entity type ID, for example node.',
+    ],
+    'entity_id' => [
+      'type' => 'int',
+      'unsigned' => TRUE,
+      'not null' => TRUE,
+      'default' => 0,
+      'description' => 'Entity ID.',
+    ],
+    'langcode' => [
+      'type' => 'varchar_ascii',
+      'length' => 12,
+      'not null' => TRUE,
+      'default' => '',
+      'description' => 'Language of the translation the image is in.',
+    ],
+    'field' => [
+      'type' => 'varchar_ascii',
+      'length' => 128,
+      'not null' => TRUE,
+      'default' => '',
+      'description' => 'Field name, delta and property, joined by |.',
+    ],
+    'img_index' => [
+      'type' => 'int',
+      'unsigned' => TRUE,
+      'not null' => TRUE,
+      'default' => 0,
+      'description' => 'Position of the <img> tag in the property.',
+    ],
+    'src' => [
+      'type' => 'varchar',
+      'length' => 2048,
+      'not null' => TRUE,
+      'default' => '',
+      'description' => 'Image address or file URI.',
+    ],
+  ];
+
+  $schema['alt_text_fixer_items'] = [
+    'description' => 'Results of the last Alt Text Fixer scan.',
+    'fields' => [
+      'id' => ['type' => 'serial', 'unsigned' => TRUE, 'not null' => TRUE],
+    ] + $image_key + [
+      'item_title' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => TRUE,
+        'default' => '',
+        'description' => 'Label of the entity.',
+      ],
+      'has_alt' => ['type' => 'int', 'size' => 'tiny', 'not null' => TRUE, 'default' => 0],
+      'current_alt' => ['type' => 'text', 'size' => 'medium', 'not null' => FALSE],
+      'alt_key' => [
+        'type' => 'varchar',
+        'length' => 191,
+        'not null' => TRUE,
+        'default' => '',
+        'description' => 'Lowercase alt, used to find duplicates.',
+      ],
+      'issues' => ['type' => 'varchar_ascii', 'length' => 255, 'not null' => TRUE, 'default' => ''],
+      'camera' => ['type' => 'int', 'size' => 'tiny', 'not null' => TRUE, 'default' => 0],
+      'suggestion' => ['type' => 'varchar', 'length' => 255, 'not null' => TRUE, 'default' => ''],
+      'confidence' => ['type' => 'varchar_ascii', 'length' => 10, 'not null' => TRUE, 'default' => 'manual'],
+      'lang' => ['type' => 'varchar_ascii', 'length' => 5, 'not null' => TRUE, 'default' => 'en'],
+      'fixable' => ['type' => 'int', 'size' => 'tiny', 'not null' => TRUE, 'default' => 0],
+      'status' => ['type' => 'varchar_ascii', 'length' => 10, 'not null' => TRUE, 'default' => ''],
+      'scanned' => ['type' => 'int', 'not null' => TRUE, 'default' => 0],
+    ],
+    'primary key' => ['id'],
+    'indexes' => [
+      'entity' => ['entity_type', 'entity_id'],
+      'fix' => ['fixable', 'status'],
+      'alt_key' => ['alt_key'],
+    ],
+  ];
+
+  $schema['alt_text_fixer_originals'] = [
+    'description' => 'Original alt text and exact <img> tag of every image Alt Text Fixer changed, for Undo.',
+    'fields' => [
+      'id' => ['type' => 'serial', 'unsigned' => TRUE, 'not null' => TRUE],
+    ] + $image_key + [
+      'alt_existed' => ['type' => 'int', 'size' => 'tiny', 'not null' => TRUE, 'default' => 0],
+      'original_alt' => ['type' => 'text', 'size' => 'medium', 'not null' => FALSE],
+      'original_tag' => ['type' => 'text', 'size' => 'medium', 'not null' => FALSE],
+      'written_tag' => ['type' => 'text', 'size' => 'medium', 'not null' => FALSE],
+      'undo_failed' => ['type' => 'int', 'size' => 'tiny', 'not null' => TRUE, 'default' => 0],
+      'created' => ['type' => 'int', 'not null' => TRUE, 'default' => 0],
+    ],
+    'primary key' => ['id'],
+    'unique keys' => [
+      'image' => ['entity_type', 'entity_id', 'langcode', 'field', 'img_index'],
+    ],
+    'indexes' => [
+      'undo' => ['undo_failed'],
+    ],
+  ];
+
+  return $schema;
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function alt_text_fixer_uninstall(bool $is_syncing): void {
+  // Core drops the hook_schema() tables too; dropping them here as well makes
+  // sure nothing is left even if the schema definition changes in an update.
+  $schema = \Drupal::database()->schema();
+  foreach (['alt_text_fixer_items', 'alt_text_fixer_originals'] as $table) {
+    if ($schema->tableExists($table)) {
+      $schema->dropTable($table);
+    }
+  }
+  // Pages that showed /llms.txt or the image sitemap must not stay cached.
+  \Drupal::service('cache_tags.invalidator')->invalidateTags(['alt_text_fixer_seo', '4xx-response']);
+}

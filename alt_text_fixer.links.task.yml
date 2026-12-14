@@ -1,0 +1,9 @@
+alt_text_fixer.dashboard:
+  title: 'Scan and fix'
+  route_name: alt_text_fixer.dashboard
+  base_route: alt_text_fixer.dashboard
+alt_text_fixer.settings:
+  title: 'Settings'
+  route_name: alt_text_fixer.settings
+  base_route: alt_text_fixer.dashboard
+  weight: 10

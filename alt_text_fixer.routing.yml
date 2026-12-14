@@ -1,0 +1,47 @@
+alt_text_fixer.dashboard:
+  path: '/admin/config/search/alt-text-fixer'
+  defaults:
+    _form: '\Drupal\alt_text_fixer\Form\DashboardForm'
+    _title: 'Alt Text Fixer'
+  requirements:
+    _permission: 'administer alt text fixer'
+
+alt_text_fixer.fix:
+  path: '/admin/config/search/alt-text-fixer/fix'
+  defaults:
+    _form: '\Drupal\alt_text_fixer\Form\FixConfirmForm'
+    _title: 'Fix all: preview'
+  requirements:
+    _permission: 'administer alt text fixer'
+
+alt_text_fixer.undo:
+  path: '/admin/config/search/alt-text-fixer/undo'
+  defaults:
+    _form: '\Drupal\alt_text_fixer\Form\UndoConfirmForm'
+    _title: 'Undo all changes'
+  requirements:
+    _permission: 'administer alt text fixer'
+
+alt_text_fixer.settings:
+  path: '/admin/config/search/alt-text-fixer/settings'
+  defaults:
+    _form: '\Drupal\alt_text_fixer\Form\SettingsForm'
+    _title: 'Alt Text Fixer settings'
+  requirements:
+    _permission: 'administer alt text fixer'
+
+alt_text_fixer.llms:
+  path: '/llms.txt'
+  defaults:
+    _controller: '\Drupal\alt_text_fixer\Controller\SeoController::llms'
+  methods: [GET]
+  requirements:
+    _permission: 'access content'
+
+alt_text_fixer.image_sitemap:
+  path: '/alt-text-fixer-image-sitemap.xml'
+  defaults:
+    _controller: '\Drupal\alt_text_fixer\Controller\SeoController::sitemap'
+  methods: [GET]
+  requirements:
+    _permission: 'access content'

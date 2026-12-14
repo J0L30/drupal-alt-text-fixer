@@ -1,0 +1,249 @@
+# Alt Text Fixer: French translation.
+# Copyright (C) 2026 Youssef Ferri, Lycorax Technologies
+# This file is distributed under the GNU General Public License, version 2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: alt_text_fixer 1.0.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n>1);\n"
+
+msgid "Alt Text Fixer"
+msgstr "Alt Text Fixer"
+
+msgid "Find and fix missing or weak image alt text."
+msgstr "Trouver et corriger le texte alternatif manquant ou faible des images."
+
+msgid "Scan and fix"
+msgstr "Analyser et corriger"
+
+msgid "Settings"
+msgstr "Paramètres"
+
+msgid "Administer Alt Text Fixer"
+msgstr "Administrer Alt Text Fixer"
+
+msgid "Scan images, change alt text in bulk and undo those changes. Content is still only written where the user may also edit it."
+msgstr "Analyser les images, modifier le texte alternatif en masse et annuler ces modifications. Le contenu n'est modifié que là où l'utilisateur a aussi le droit de le modifier."
+
+msgid "Fix all: preview"
+msgstr "Tout corriger : aperçu"
+
+msgid "Undo all changes"
+msgstr "Annuler toutes les modifications"
+
+msgid "Alt Text Fixer settings"
+msgstr "Paramètres d'Alt Text Fixer"
+
+msgid "(no alt attribute)"
+msgstr "(pas d'attribut alt)"
+
+msgid "@remaining images left."
+msgstr "Il reste @remaining images."
+
+msgid "Alt Text Fixer scans images in formatted text fields and image fields of content and custom blocks. It writes alt text only where it is missing, empty or a file name, in English, French or Arabic, built from your own captions, titles and headings. Every change is a new revision and can be undone exactly."
+msgstr "Alt Text Fixer analyse les images des champs de texte formaté et des champs image des contenus et des blocs personnalisés. Il n'écrit un texte alternatif que là où il manque, est vide ou n'est qu'un nom de fichier, en anglais, français ou arabe, à partir de vos propres légendes, titres et intertitres. Chaque modification est une nouvelle révision et peut être annulée à l'identique."
+
+msgid "Always Arabic"
+msgstr "Toujours en arabe"
+
+msgid "Always English"
+msgstr "Toujours en anglais"
+
+msgid "Always French"
+msgstr "Toujours en français"
+
+msgid "Automatic: each translation, else the site language"
+msgstr "Automatique : chaque traduction, sinon la langue du site"
+
+msgid "Choose a language from the list."
+msgstr "Choisissez une langue dans la liste."
+
+msgid "Confidence"
+msgstr "Confiance"
+
+msgid "Content"
+msgstr "Contenu"
+
+msgid "Current alt"
+msgstr "Alt actuel"
+
+msgid "Every change is saved as a new revision with the log message \"Alt Text Fixer\". Content with a newer draft, or content you may not edit, is skipped."
+msgstr "Chaque modification est enregistrée comme nouvelle révision avec le message « Alt Text Fixer ». Les contenus ayant un brouillon plus récent, ou que vous ne pouvez pas modifier, sont ignorés."
+
+msgid "Fix all"
+msgstr "Tout corriger"
+
+msgid "Fix all does not change these: the alt text exists but is too long, repeated, generic or starts with \"Image of\", or there is no honest context to build one from."
+msgstr "Tout corriger ne modifie pas celles-ci : le texte alternatif existe mais est trop long, répété, générique ou commence par « Image de », ou aucun contexte honnête ne permet d'en écrire un."
+
+msgid "Fix all finished: @fixed images changed, @skipped skipped."
+msgstr "Correction terminée : @fixed images modifiées, @skipped ignorées."
+
+msgid "Fix all… (preview first)"
+msgstr "Tout corriger… (aperçu d'abord)"
+
+msgid "Image"
+msgstr "Image"
+
+msgid "Images"
+msgstr "Images"
+
+msgid "Images left untouched since the fix get their exact original tag back. Images edited since then get only their original alt back. Each content item gets a new revision."
+msgstr "Les images non modifiées depuis la correction retrouvent leur balise d'origine exacte. Les images modifiées depuis ne retrouvent que leur alt d'origine. Chaque contenu reçoit une nouvelle révision."
+
+msgid "Issue"
+msgstr "Problème"
+
+msgid "Issues"
+msgstr "Problèmes"
+
+msgid "Issues found"
+msgstr "Problèmes trouvés"
+
+msgid "Items per batch step"
+msgstr "Éléments par étape de traitement"
+
+msgid "Let Undo retry @count skipped images"
+msgstr "Laisser l'annulation réessayer @count images ignorées"
+
+msgid "Lower it if a big site times out."
+msgstr "Réduisez-le si un gros site dépasse le délai."
+
+msgid "Mixed: follow the language of each title"
+msgstr "Mixte : suivre la langue de chaque titre"
+
+msgid "New alt"
+msgstr "Nouvel alt"
+
+msgid "Nothing has been changed yet: this is a preview of exactly what will be written. Each content item gets a new revision, and Undo restores the original tags byte for byte."
+msgstr "Rien n'a encore été modifié : voici l'aperçu exact de ce qui sera écrit. Chaque contenu reçoit une nouvelle révision, et l'annulation restaure les balises d'origine octet par octet."
+
+msgid "Nothing to fix. Run a scan first."
+msgstr "Rien à corriger. Lancez d'abord une analyse."
+
+msgid "Off by default. When on, <a href=\":llms\">/llms.txt</a> and <a href=\":map\">the image sitemap</a> list the titles, links and image addresses of published content that anonymous visitors can already see. Switch it off and both return \"Page not found\" at once."
+msgstr "Désactivé par défaut. Une fois activé, <a href=\":llms\">/llms.txt</a> et <a href=\":map\">le plan du site des images</a> listent les titres, liens et adresses d'images des contenus publiés que les visiteurs anonymes voient déjà. Désactivez-le et les deux renvoient aussitôt « Page introuvable »."
+
+msgid "Restoring alt text"
+msgstr "Restauration du texte alternatif"
+
+msgid "Scan"
+msgstr "Analyser"
+
+msgid "Scan finished: @count images checked."
+msgstr "Analyse terminée : @count images vérifiées."
+
+msgid "Scanned @done of @total items."
+msgstr "@done éléments analysés sur @total."
+
+msgid "Scanning images"
+msgstr "Analyse des images"
+
+msgid "Serve /llms.txt and an image sitemap"
+msgstr "Servir /llms.txt et un plan du site des images"
+
+msgid "Skipped images will be tried again on the next Undo."
+msgstr "Les images ignorées seront retentées à la prochaine annulation."
+
+msgid "Suggestion language"
+msgstr "Langue des suggestions"
+
+msgid "The batch stopped before the end. Run it again to continue; finished items are kept."
+msgstr "Le traitement s'est arrêté avant la fin. Relancez-le pour continuer ; les éléments terminés sont conservés."
+
+msgid "The first 200 of @count images are shown."
+msgstr "Les 200 premières images sur @count sont affichées."
+
+msgid "To review by hand (first 50)"
+msgstr "À vérifier à la main (50 premières)"
+
+msgid "Undo"
+msgstr "Annuler"
+
+msgid "Undo finished: @restored images restored, @skipped skipped."
+msgstr "Annulation terminée : @restored images restaurées, @skipped ignorées."
+
+msgid "Undo…"
+msgstr "Annuler…"
+
+msgid "What Fix all would write (first 50)"
+msgstr "Ce que Tout corriger écrirait (50 premières)"
+
+msgid "Words added to an alt follow the script of the title they come from, so Arabic and Latin text are never mixed in one alt."
+msgstr "Les mots ajoutés à un alt suivent l'écriture du titre dont ils viennent : l'arabe et l'alphabet latin ne sont jamais mélangés dans un même alt."
+
+msgid "Writing alt text"
+msgstr "Écriture du texte alternatif"
+
+msgid "camera file name"
+msgstr "nom de fichier d'appareil photo"
+
+msgid "file or camera name"
+msgstr "nom de fichier ou d'appareil photo"
+
+msgid "high (caption)"
+msgstr "haute (légende)"
+
+msgid "longer than 125 characters"
+msgstr "plus de 125 caractères"
+
+msgid "manual"
+msgstr "manuelle"
+
+msgid "medium (image title)"
+msgstr "moyenne (titre de l'image)"
+
+msgid "missing or empty"
+msgstr "manquant ou vide"
+
+msgid "only repeats the title"
+msgstr "ne fait que répéter le titre"
+
+msgid "review (heading, file name or page title)"
+msgstr "à vérifier (intertitre, nom de fichier ou titre de page)"
+
+msgid "same alt on several images"
+msgstr "même alt sur plusieurs images"
+
+msgid "starts with \"Image of\""
+msgstr "commence par « Image de »"
+
+msgid "too generic"
+msgstr "trop générique"
+
+msgid "No scan yet. Press Scan to check your images."
+msgstr "Aucune analyse pour l'instant. Cliquez sur Analyser pour vérifier vos images."
+
+msgid "Score: @score / 100"
+msgstr "Score : @score / 100"
+
+msgid "Images checked: @count"
+msgstr "Images vérifiées : @count"
+
+msgid "With an issue: @count"
+msgstr "Avec un problème : @count"
+
+msgid "Fix all would change: @count"
+msgstr "Tout corriger modifierait : @count"
+
+msgid "Camera or app file names (only flagged, never renamed): @count"
+msgstr "Noms de fichiers d'appareil ou d'application (signalés seulement, jamais renommés) : @count"
+
+msgid "Changes Undo can restore: @count"
+msgstr "Modifications que l'annulation peut restaurer : @count"
+
+msgid "Last scan: @date"
+msgstr "Dernière analyse : @date"
+
+msgid "Write the new alt text on 1 image?"
+msgid_plural "Write the new alt text on @count images?"
+msgstr[0] "Écrire le nouveau texte alternatif sur 1 image ?"
+msgstr[1] "Écrire le nouveau texte alternatif sur @count images ?"
+
+msgid "Restore the original alt text of 1 image?"
+msgid_plural "Restore the original alt text of @count images?"
+msgstr[0] "Restaurer le texte alternatif d'origine d'1 image ?"
+msgstr[1] "Restaurer le texte alternatif d'origine de @count images ?"

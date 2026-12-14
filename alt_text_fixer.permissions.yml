@@ -1,0 +1,4 @@
+administer alt text fixer:
+  title: 'Administer Alt Text Fixer'
+  description: 'Scan images, change alt text in bulk and undo those changes. Content is still only written where the user may also edit it.'
+  restrict access: true

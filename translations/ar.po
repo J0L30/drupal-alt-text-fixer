@@ -1,0 +1,257 @@
+# Alt Text Fixer: Arabic translation.
+# Copyright (C) 2026 Youssef Ferri, Lycorax Technologies
+# This file is distributed under the GNU General Public License, version 2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: alt_text_fixer 1.0.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=((n==0)?0:((n==1)?1:((n==2)?2:((((n%100)>=3)&&((n%100)<=10))?3:((((n%100)>=11)&&((n%100)<=99))?4:5)))));\n"
+
+msgid "Alt Text Fixer"
+msgstr "مصلح النص البديل"
+
+msgid "Find and fix missing or weak image alt text."
+msgstr "اعثر على النص البديل المفقود أو الضعيف للصور وأصلحه."
+
+msgid "Scan and fix"
+msgstr "فحص وإصلاح"
+
+msgid "Settings"
+msgstr "الإعدادات"
+
+msgid "Administer Alt Text Fixer"
+msgstr "إدارة مصلح النص البديل"
+
+msgid "Scan images, change alt text in bulk and undo those changes. Content is still only written where the user may also edit it."
+msgstr "فحص الصور وتغيير النص البديل دفعة واحدة والتراجع عن هذه التغييرات. لا يُكتب المحتوى إلا حيث يحق للمستخدم تعديله أيضًا."
+
+msgid "Fix all: preview"
+msgstr "إصلاح الكل: معاينة"
+
+msgid "Undo all changes"
+msgstr "التراجع عن كل التغييرات"
+
+msgid "Alt Text Fixer settings"
+msgstr "إعدادات مصلح النص البديل"
+
+msgid "(no alt attribute)"
+msgstr "(لا توجد سمة alt)"
+
+msgid "@remaining images left."
+msgstr "تبقّى @remaining صورة."
+
+msgid "Alt Text Fixer scans images in formatted text fields and image fields of content and custom blocks. It writes alt text only where it is missing, empty or a file name, in English, French or Arabic, built from your own captions, titles and headings. Every change is a new revision and can be undone exactly."
+msgstr "يفحص مصلح النص البديل الصور في حقول النص المنسق وحقول الصور في المحتوى والكتل المخصصة. لا يكتب نصًا بديلًا إلا حيث يكون مفقودًا أو فارغًا أو مجرد اسم ملف، بالإنجليزية أو الفرنسية أو العربية، انطلاقًا من تعليقاتك وعناوينك الخاصة. كل تغيير مراجعة جديدة ويمكن التراجع عنه بدقة."
+
+msgid "Always Arabic"
+msgstr "دائمًا بالعربية"
+
+msgid "Always English"
+msgstr "دائمًا بالإنجليزية"
+
+msgid "Always French"
+msgstr "دائمًا بالفرنسية"
+
+msgid "Automatic: each translation, else the site language"
+msgstr "تلقائي: لغة كل ترجمة، وإلا لغة الموقع"
+
+msgid "Choose a language from the list."
+msgstr "اختر لغة من القائمة."
+
+msgid "Confidence"
+msgstr "الثقة"
+
+msgid "Content"
+msgstr "المحتوى"
+
+msgid "Current alt"
+msgstr "النص البديل الحالي"
+
+msgid "Every change is saved as a new revision with the log message \"Alt Text Fixer\". Content with a newer draft, or content you may not edit, is skipped."
+msgstr "يُحفظ كل تغيير كمراجعة جديدة برسالة السجل \"Alt Text Fixer\". يُتخطّى المحتوى الذي له مسودة أحدث أو الذي لا يحق لك تعديله."
+
+msgid "Fix all"
+msgstr "إصلاح الكل"
+
+msgid "Fix all does not change these: the alt text exists but is too long, repeated, generic or starts with \"Image of\", or there is no honest context to build one from."
+msgstr "لا يغيّر إصلاح الكل هذه الصور: النص البديل موجود لكنه طويل جدًا أو مكرر أو عام أو يبدأ بـ \"صورة لـ\"، أو لا يوجد سياق صادق لكتابته."
+
+msgid "Fix all finished: @fixed images changed, @skipped skipped."
+msgstr "انتهى الإصلاح: تغيّرت @fixed صورة، وتُخطّيت @skipped."
+
+msgid "Fix all… (preview first)"
+msgstr "إصلاح الكل… (المعاينة أولًا)"
+
+msgid "Image"
+msgstr "الصورة"
+
+msgid "Images"
+msgstr "الصور"
+
+msgid "Images left untouched since the fix get their exact original tag back. Images edited since then get only their original alt back. Each content item gets a new revision."
+msgstr "تستعيد الصور التي لم تُعدَّل منذ الإصلاح وسمها الأصلي بالضبط. أما الصور التي عُدّلت بعد ذلك فتستعيد نصها البديل الأصلي فقط. يحصل كل محتوى على مراجعة جديدة."
+
+msgid "Issue"
+msgstr "المشكلة"
+
+msgid "Issues"
+msgstr "المشكلات"
+
+msgid "Issues found"
+msgstr "المشكلات المكتشفة"
+
+msgid "Items per batch step"
+msgstr "عدد العناصر في كل خطوة"
+
+msgid "Let Undo retry @count skipped images"
+msgstr "دع التراجع يعيد محاولة @count صورة متخطّاة"
+
+msgid "Lower it if a big site times out."
+msgstr "قلّله إذا انتهت المهلة في موقع كبير."
+
+msgid "Mixed: follow the language of each title"
+msgstr "مختلط: اتبع لغة كل عنوان"
+
+msgid "New alt"
+msgstr "النص البديل الجديد"
+
+msgid "Nothing has been changed yet: this is a preview of exactly what will be written. Each content item gets a new revision, and Undo restores the original tags byte for byte."
+msgstr "لم يتغيّر شيء بعد: هذه معاينة دقيقة لما سيُكتب. يحصل كل محتوى على مراجعة جديدة، ويعيد التراجع الوسوم الأصلية بايتًا ببايت."
+
+msgid "Nothing to fix. Run a scan first."
+msgstr "لا شيء لإصلاحه. شغّل الفحص أولًا."
+
+msgid "Off by default. When on, <a href=\":llms\">/llms.txt</a> and <a href=\":map\">the image sitemap</a> list the titles, links and image addresses of published content that anonymous visitors can already see. Switch it off and both return \"Page not found\" at once."
+msgstr "معطّل افتراضيًا. عند تفعيله، يعرض <a href=\":llms\">/llms.txt</a> و<a href=\":map\">خريطة الصور</a> عناوين وروابط وعناوين صور المحتوى المنشور الذي يراه الزوار المجهولون أصلًا. عطّله فيعيد الاثنان \"الصفحة غير موجودة\" فورًا."
+
+msgid "Restoring alt text"
+msgstr "استعادة النص البديل"
+
+msgid "Scan"
+msgstr "فحص"
+
+msgid "Scan finished: @count images checked."
+msgstr "انتهى الفحص: فُحصت @count صورة."
+
+msgid "Scanned @done of @total items."
+msgstr "فُحص @done من @total عنصر."
+
+msgid "Scanning images"
+msgstr "جارٍ فحص الصور"
+
+msgid "Serve /llms.txt and an image sitemap"
+msgstr "تقديم ‎/llms.txt وخريطة للصور"
+
+msgid "Skipped images will be tried again on the next Undo."
+msgstr "ستُعاد محاولة الصور المتخطّاة عند التراجع القادم."
+
+msgid "Suggestion language"
+msgstr "لغة الاقتراحات"
+
+msgid "The batch stopped before the end. Run it again to continue; finished items are kept."
+msgstr "توقّفت المعالجة قبل النهاية. أعد تشغيلها للمتابعة؛ تُحفظ العناصر المنتهية."
+
+msgid "The first 200 of @count images are shown."
+msgstr "تُعرض أول 200 صورة من أصل @count."
+
+msgid "To review by hand (first 50)"
+msgstr "للمراجعة يدويًا (أول 50)"
+
+msgid "Undo"
+msgstr "تراجع"
+
+msgid "Undo finished: @restored images restored, @skipped skipped."
+msgstr "انتهى التراجع: استُعيدت @restored صورة، وتُخطّيت @skipped."
+
+msgid "Undo…"
+msgstr "تراجع…"
+
+msgid "What Fix all would write (first 50)"
+msgstr "ما سيكتبه إصلاح الكل (أول 50)"
+
+msgid "Words added to an alt follow the script of the title they come from, so Arabic and Latin text are never mixed in one alt."
+msgstr "تتبع الكلمات المضافة إلى النص البديل خطّ العنوان الذي أُخذت منه، فلا يُخلط النص العربي واللاتيني في نص بديل واحد."
+
+msgid "Writing alt text"
+msgstr "كتابة النص البديل"
+
+msgid "camera file name"
+msgstr "اسم ملف من الكاميرا"
+
+msgid "file or camera name"
+msgstr "اسم ملف أو كاميرا"
+
+msgid "high (caption)"
+msgstr "عالية (تعليق الصورة)"
+
+msgid "longer than 125 characters"
+msgstr "أطول من 125 حرفًا"
+
+msgid "manual"
+msgstr "يدوي"
+
+msgid "medium (image title)"
+msgstr "متوسطة (عنوان الصورة)"
+
+msgid "missing or empty"
+msgstr "مفقود أو فارغ"
+
+msgid "only repeats the title"
+msgstr "يكرّر العنوان فقط"
+
+msgid "review (heading, file name or page title)"
+msgstr "للمراجعة (عنوان فرعي أو اسم ملف أو عنوان الصفحة)"
+
+msgid "same alt on several images"
+msgstr "النص البديل نفسه على عدة صور"
+
+msgid "starts with \"Image of\""
+msgstr "يبدأ بـ \"صورة لـ\""
+
+msgid "too generic"
+msgstr "عام جدًا"
+
+msgid "No scan yet. Press Scan to check your images."
+msgstr "لا يوجد فحص بعد. اضغط فحص للتحقق من صورك."
+
+msgid "Score: @score / 100"
+msgstr "النتيجة: @score / 100"
+
+msgid "Images checked: @count"
+msgstr "الصور المفحوصة: @count"
+
+msgid "With an issue: @count"
+msgstr "بها مشكلة: @count"
+
+msgid "Fix all would change: @count"
+msgstr "سيغيّر إصلاح الكل: @count"
+
+msgid "Camera or app file names (only flagged, never renamed): @count"
+msgstr "أسماء ملفات من الكاميرا أو التطبيقات (يُشار إليها فقط ولا تُعاد تسميتها): @count"
+
+msgid "Changes Undo can restore: @count"
+msgstr "تغييرات يمكن للتراجع استعادتها: @count"
+
+msgid "Last scan: @date"
+msgstr "آخر فحص: @date"
+
+msgid "Write the new alt text on 1 image?"
+msgid_plural "Write the new alt text on @count images?"
+msgstr[0] "كتابة النص البديل الجديد على @count صورة؟"
+msgstr[1] "كتابة النص البديل الجديد على @count صورة؟"
+msgstr[2] "كتابة النص البديل الجديد على @count صورة؟"
+msgstr[3] "كتابة النص البديل الجديد على @count صورة؟"
+msgstr[4] "كتابة النص البديل الجديد على @count صورة؟"
+msgstr[5] "كتابة النص البديل الجديد على @count صورة؟"
+
+msgid "Restore the original alt text of 1 image?"
+msgid_plural "Restore the original alt text of @count images?"
+msgstr[0] "استعادة النص البديل الأصلي لـ@count صورة؟"
+msgstr[1] "استعادة النص البديل الأصلي لـ@count صورة؟"
+msgstr[2] "استعادة النص البديل الأصلي لـ@count صورة؟"
+msgstr[3] "استعادة النص البديل الأصلي لـ@count صورة؟"
+msgstr[4] "استعادة النص البديل الأصلي لـ@count صورة؟"
+msgstr[5] "استعادة النص البديل الأصلي لـ@count صورة؟"

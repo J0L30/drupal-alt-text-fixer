@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alt Text Fixer for Drupal: download, docs and support</title>
+<meta name="description" content="Alt Text Fixer for Drupal 10.3 and 11 finds images with missing or weak alt text in content and custom blocks, fixes the easy ones in one click, and lets you undo every change.">
+<style>
+  :root { color-scheme: light dark; --fg:#1a1a1a; --bg:#ffffff; --muted:#4a4a4a; --link:#0b57d0; --box:#f3f4f6; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#f1f1f1; --bg:#16181c; --muted:#c4c4c4; --link:#8ab4f8; --box:#22252b; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color:var(--fg); background:var(--bg); }
+  .skip { position:absolute; left:-9999px; } .skip:focus { left:1rem; top:1rem; background:var(--bg); padding:.5rem; }
+  header, main, footer { max-width: 46rem; margin: 0 auto; padding: 1.25rem; }
+  h1 { font-size: 2rem; line-height:1.2; margin: 1rem 0 .5rem; }
+  h2 { font-size: 1.35rem; margin-top: 2rem; }
+  p.lead { color: var(--muted); font-size: 1.15rem; }
+  a { color: var(--link); } a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  .btn { display:inline-block; padding:.7rem 1.1rem; border:2px solid var(--link); border-radius:.4rem; text-decoration:none; font-weight:600; }
+  code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; }
+  pre { background: var(--box); padding: .8rem; overflow-x: auto; border-radius: .4rem; }
+  .sum { word-break: break-all; }
+  footer { color: var(--muted); border-top: 1px solid var(--box); margin-top: 2rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <h1>Alt Text Fixer for Drupal</h1>
+  <p class="lead">Finds images with missing, weak, or copied alt text in your content and custom blocks, fills in the easy ones with one click, and lets you undo every change.</p>
+</header>
+<main id="main">
+  <section aria-labelledby="dl">
+    <h2 id="dl">Download</h2>
+    <p><a class="btn" href="download/alt_text_fixer-1.0.0.zip">Download version 1.0.0 (zip)</a> <a href="download/alt_text_fixer-1.0.0.tar.gz">tar.gz</a></p>
+    <p>Requires Drupal 10.3 or 11 and PHP 8.1 or later. Free software under the GNU GPL version 2 or later.</p>
+    <p>SHA-256 checksums (<a href="download/SHA256SUMS.txt">SHA256SUMS.txt</a>):<br>
+    zip <code class="sum">958c4c68b4e991ca7fa4fd7143ff004f2a45068c5464fce26cc3645b5b739244</code><br>
+    tar.gz <code class="sum">d50a0b15e1d89cc221b38fe385934667dac183740952644b89472e06fae025dc</code></p>
+  </section>
+
+  <section aria-labelledby="install">
+    <h2 id="install">Install</h2>
+    <ol>
+      <li>Unpack the archive into <code>modules/custom/alt_text_fixer</code>.</li>
+      <li>Enable it under <strong>Extend</strong>, or run <code>drush en alt_text_fixer</code>.</li>
+      <li>Give the "Administer Alt Text Fixer" permission only to trusted roles.</li>
+      <li>Open the Alt Text Fixer page under <strong>Configuration → Search and metadata</strong>, press <strong>Scan</strong>, review, then <strong>Fix all</strong>. <strong>Undo</strong> puts back the originals.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="docs">
+    <h2 id="docs">What it does</h2>
+    <ul>
+      <li><strong>Scan</strong>: checks images in formatted text fields and core image fields on content and custom blocks, in every translation.</li>
+      <li><strong>Fix all</strong>: shows a preview first, then writes alt text only where it is missing or a file name, from what is already on your site. Each change is saved as a new revision.</li>
+      <li><strong>Undo</strong>: restores the original image tag exactly, keeping later edits.</li>
+      <li><strong>Languages</strong>: English, French and Arabic.</li>
+      <li><strong>Privacy</strong>: everything runs on your own server. No AI service, no API key, no analytics, no outgoing requests.</li>
+    </ul>
+    <p>Full documentation is in the <a href="https://github.com/J0L30/drupal-alt-text-fixer#readme">README on GitHub</a>.</p>
+  </section>
+
+  <section aria-labelledby="support">
+    <h2 id="support">Support</h2>
+    <p>Questions and bug reports: <a href="https://github.com/J0L30/drupal-alt-text-fixer/issues">GitHub Issues</a>.</p>
+    <p>Security problems: please report them privately through <a href="https://github.com/J0L30/drupal-alt-text-fixer/security/advisories/new">GitHub private vulnerability reporting</a>.</p>
+    <p>Source code: <a href="https://github.com/J0L30/drupal-alt-text-fixer">github.com/J0L30/drupal-alt-text-fixer</a>.</p>
+  </section>
+</main>
+<footer>
+  <p>Made with love by Youssef Ferri, Lycorax Technologies</p>
+</footer>
+</body>
+</html>
